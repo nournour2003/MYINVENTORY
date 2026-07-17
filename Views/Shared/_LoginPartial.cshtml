@@ -1,0 +1,29 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using MyAspProject.Data
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+<ul class="navbar-nav d-flex align-items-center gap-2">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item">
+            <span class="nav-link text-white-50" style="font-size: 0.95rem; font-weight: 600;">
+                <i class="fa-regular fa-circle-user text-warning"></i> أهلاً، @User.Identity?.Name
+            </span>
+        </li>
+        <li class="nav-item">
+            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" method="post">
+                <button type="submit" class="btn-logout-navbar">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> خروج
+                </button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link-custom btn-login-navbar" href="/Identity/Account/Login">
+                <i class="fa-solid fa-key"></i> دخول النظام
+            </a>
+        </li>
+    }
+</ul>

@@ -1,0 +1,198 @@
+﻿@model IEnumerable<MyAspProject.Models.InventoryTransactions>
+@{
+    ViewData["Title"] = "لوحة التحكم الرئيسية";
+}
+
+<style>
+    .dashboard-header {
+        margin-bottom: 30px;
+    }
+
+    .dashboard-title {
+        font-weight: 700;
+        color: #b38453;
+        font-size: 2rem;
+    }
+
+    .dashboard-subtitle {
+        color: #8a8a8a;
+        font-size: 0.95rem;
+    }
+
+    .stat-card {
+        background-color: #1a1a1a;
+        border: 1px solid rgba(179, 132, 83, 0.1);
+        border-radius: 16px;
+        padding: 25px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #b38453;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+    .stat-icon {
+        font-size: 2.5rem;
+        color: rgba(179, 132, 83, 0.2);
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .stat-number {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 5px;
+    }
+
+    .stat-label {
+        color: #8a8a8a;
+        font-weight: 600;
+        font-size: 1rem;
+    }
+
+    .custom-table-card {
+        background-color: #1a1a1a;
+        border: 1px solid rgba(179, 132, 83, 0.1);
+        border-radius: 16px;
+        padding: 25px;
+        margin-top: 30px;
+    }
+
+    .table-title {
+        font-weight: 700;
+        color: #b38453;
+        font-size: 1.25rem;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .custom-table {
+        color: #ffffff !important;
+        vertical-align: middle;
+    }
+
+        .custom-table thead th {
+            background-color: #242424 !important;
+            color: #b38453 !important;
+            border-bottom: 2px solid rgba(179, 132, 83, 0.3) !important;
+            padding: 12px;
+        }
+
+        .custom-table tbody tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .custom-table td {
+            padding: 14px 12px;
+            color: #00000;
+        }
+
+    .badge-in {
+        background-color: rgba(0, 223, 137, 0.15);
+        color: #00df89;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-weight: 600;
+    }
+
+    .badge-out {
+        background-color: rgba(255, 75, 75, 0.15);
+        color: #ff4b4b;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="dashboard-header text-start mt-4" dir="rtl">
+    <h1 class="dashboard-title">لوحة التحكم للمستودع</h1>
+    <p class="dashboard-subtitle">مرحباً بك! نظرة عامة على حالة المخزون والعمليات الحالية.</p>
+</div>
+
+<div class="row g-4" dir="rtl">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-number">@ViewBag.CategoriesCount</div>
+            <div class="stat-label">الأقسام الرئيسية</div>
+            <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-number">@ViewBag.ProductsCount</div>
+            <div class="stat-label">إجمالي المنتجات</div>
+            <div class="stat-icon"><i class="fa-solid fa-box-open"></i></div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-number">@ViewBag.SuppliersCount</div>
+            <div class="stat-label">الموردين النشطين</div>
+            <div class="stat-icon"><i class="fa-solid fa-truck-field"></i></div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-number">@ViewBag.TransactionsCount</div>
+            <div class="stat-label">حركات المخزن الكلية</div>
+            <div class="stat-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+        </div>
+    </div>
+</div>
+<div class="custom-table-card shadow-sm" dir="rtl">
+    <h3 class="table-title">
+        <i class="fa-solid fa-clock-rotate-left"></i> آخر العمليات المخزنية المسجلة
+    </h3>
+    <div class="table-responsive">
+        <table class="table custom-table mb-0">
+            <thead>
+                <tr>
+                    <th>اسم المنتج</th>
+                    <th>الكمية</th>
+                    <th>النوع</th>
+                    <th>التاريخ والوقت</th>
+                    <th>ملاحظات</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@(item.Product != null ? item.Product.Name : "منتج غير معروف")</td>
+                            <td>@item.Quantity</td>
+                            <td>
+                                @if (item.Type == MyAspProject.Models.TransactionType.In)
+                                {
+                                    <span class="badge-in">وارد (In)</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-out">صادر (Out)</span>
+                                }
+                            </td>
+                            <td>@item.TransactionDate.ToString("yyyy-MM-dd  hh:mm tt")</td>
+                            <td>@(item.Notes ?? "—")</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">لا توجد حركات مخزنية مسجلة حالياً.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

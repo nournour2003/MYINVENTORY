@@ -1,0 +1,156 @@
+﻿@model IEnumerable<MyAspProject.Models.InventoryTransactions> // أو اتركيها فارغة حسب الحاجة للبيانات
+@{
+    ViewData["Title"] = "الرئيسية";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    /* تنسيقات مخصصة لداخل الـ Body لتتناسق مع اللمسة الذهبية */
+    .dashboard-hero-section {
+        font-family: 'Cairo', sans-serif;
+        background: linear-gradient(135deg, #111111 0%, #231f1c 100%);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+        border-radius: 24px;
+        padding: 60px;
+        position: relative;
+        overflow: hidden;
+        margin-top: 25px;
+        margin-bottom: 35px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+
+        /* الخلفية الجمالية المستوحاة من المستودع الصوري */
+        .dashboard-hero-section::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* يمكنكِ وضع رابط صورة حقيقية لرافعة شوكية أو مستودع هنا إذا أردتِ */
+            background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1200');
+            background-size: cover;
+            background-position: right center;
+            opacity: 0.12;
+            mix-blend-mode: luminosity;
+            z-index: 1;
+        }
+
+    .hero-content-wrapper {
+        position: relative;
+        z-index: 2;
+        max-width: 600px;
+    }
+
+    .hero-welcome-badge {
+        color: #b38453;
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+        display: inline-block;
+        letter-spacing: 0.5px;
+    }
+
+    .hero-main-title {
+        color: #ffffff;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        line-height: 1.4;
+    }
+
+    .hero-subtitle-text {
+        color: #a0a0a0;
+        font-size: 1rem;
+        line-height: 1.8;
+        margin-bottom: 35px;
+    }
+
+    /* الأزرار الذهبية والشفافة المتناسقة بالملي */
+    .hero-buttons-flex {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .btn-hero-gold {
+        background-color: #b38453;
+        color: #000000;
+        font-weight: 600;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 30px;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        box-shadow: 0 4px 15px rgba(179, 132, 83, 0.3);
+    }
+
+        .btn-hero-gold:hover {
+            background-color: #966e43;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+    .btn-hero-outline {
+        background-color: transparent;
+        color: #b38453;
+        border: 1px solid rgba(179, 132, 83, 0.4);
+        border-radius: 12px;
+        padding: 12px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+    }
+
+        .btn-hero-outline:hover {
+            background-color: rgba(179, 132, 83, 0.08);
+            border-color: #b38453;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+    /* الزخرفة الصغيرة بالمنتصف */
+    .gold-divider-diamond {
+        display: flex;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+        .gold-divider-diamond::after {
+            content: "◆";
+            color: #b38453;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+</style>
+
+<div class="dashboard-hero-section text-end">
+    <div class="hero-content-wrapper">
+        <span class="hero-welcome-badge">مرحباً بك في</span>
+        <h1 class="hero-main-title">نظام إدارة المخزون والمستودعات</h1>
+
+        <div class="gold-divider-diamond"></div>
+
+        <p class="hero-subtitle-text">
+            ابدأ يومك بمراقبة المخزون، تتبع العمليات الحركية، وإدارة المنتجات والموردين بكفاءة عالية ومن شاشة واحدة مخصصة.
+        </p>
+        <div class="hero-buttons-flex">
+            <a href="@Url.Action("Dashboard", "Home")" class="btn-hero-gold">
+                <i class="fa-solid fa-table-columns"></i>
+                لوحة التحكم الإحصائية
+            </a>
+            <a href="@Url.Action("Index", "Products")" class="btn-hero-outline">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                عرض المنتجات والمخزن
+            </a>
+        </div>
+    </div>
+</div>

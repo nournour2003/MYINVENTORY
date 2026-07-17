@@ -1,0 +1,87 @@
+﻿@model MyAspProject.Models.Product
+
+@{
+    ViewData["Title"] = "تأكيد الحذف";
+}
+
+<style>
+    .delete-container-card {
+        background-color: #1A1715;
+        border: 1px solid rgba(255, 107, 107, 0.1);
+        border-radius: 16px;
+        padding: 35px;
+        max-width: 550px;
+        margin: 40px auto;
+        text-align: center;
+    }
+
+    .warning-icon {
+        font-size: 3.5rem;
+        color: #FF6B6B;
+        margin-bottom: 15px;
+    }
+
+    .delete-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 10px;
+    }
+
+    .delete-subtitle {
+        color: #A6A19A;
+        font-size: 0.95rem;
+        margin-bottom: 25px;
+    }
+
+    .item-display {
+        background-color: #151311;
+        padding: 15px;
+        border-radius: 10px;
+        color: #C5A073;
+        font-weight: 600;
+        margin-bottom: 30px;
+        border: 1px solid rgba(197, 160, 115, 0.05);
+    }
+
+    .btn-danger-custom {
+        background-color: #FF6B6B;
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 10px;
+        font-weight: 600;
+    }
+
+        .btn-danger-custom:hover {
+            background-color: #e05252;
+        }
+
+    .btn-custom-secondary {
+        background: transparent;
+        color: #A6A19A;
+        border: 1px solid rgba(166, 161, 154, 0.3);
+        padding: 10px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+</style>
+
+<div class="delete-container-card shadow-lg">
+    <div class="warning-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+    <h2 class="delete-title">هل أنت متأكد من حذف هذا الصنف؟</h2>
+    <p class="delete-subtitle">تحذير: هذا الإجراء لا يمكن التراجع عنه وقد يؤثر على المنتجات التابعة له.</p>
+
+    <div class="item-display">
+        اسم الصنف: @Model.Name
+    </div>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <div class="d-flex justify-content-center gap-3">
+            <a asp-action="Index" class="btn-custom-secondary">إلغاء وتراجع</a>
+            <button type="submit" class="btn-danger-custom">نعم، احذف الصنف</button>
+        </div>
+    </form>
+</div>

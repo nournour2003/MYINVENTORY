@@ -1,0 +1,106 @@
+﻿@model MyAspProject.Models.InventoryTransactions
+
+@{
+    ViewData["Title"] = "تسجيل حركة تسوية يدوية";
+}
+
+<style>
+    .form-card {
+        background-color: #1a1a1a;
+        border: 1px solid rgba(179, 132, 83, 0.1);
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        color: #ffffff;
+    }
+    .form-control, .form-select {
+        background-color: #242424 !important;
+        border: 1px solid rgba(179, 132, 83, 0.2) !important;
+        color: #ffffff !important;
+        border-radius: 8px;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #b38453 !important;
+        box-shadow: 0 0 8px rgba(179, 132, 83, 0.3) !important;
+    }
+    .btn-gold {
+        background-color: #b38453;
+        color: #151311;
+        font-weight: 600;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+    .btn-gold:hover {
+        background-color: #c59664;
+        color: #151311;
+        box-shadow: 0 4px 15px rgba(179, 132, 83, 0.3);
+    }
+    .text-gold {
+        color: #b38453;
+    }
+</style>
+
+<div class="container mt-5" dir="rtl" style="text-align: right;">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-arrow-left-right text-gold fs-2 me-3"></i>
+                <div>
+                    <h2 class="text-gold fw-bold mb-0">تسجيل حركة تسوية يدوية</h2>
+                    <p class="text-muted small mb-0">إدخال حركة مخزنية نظامية يتم ترحيلها مباشرة عبر الـ API الخاص بالمنظومة.</p>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <form asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="ProductId" class="form-label fw-bold text-gold"></label>
+                        <select asp-for="ProductId" class="form-select" asp-items="ViewBag.ProductId">
+                            <option value="">-- اختر المنتج من المستودع --</option>
+                        </select>
+                        <span asp-validation-for="ProductId" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Type" class="form-label fw-bold text-gold"></label>
+                            <select asp-for="Type" class="form-select" asp-items="Html.GetEnumSelectList<MyAspProject.Models.TransactionType>()">
+                            </select>
+                            <span asp-validation-for="Type" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Quantity" class="form-label fw-bold text-gold"></label>
+                            <input asp-for="Quantity" class="form-control" type="number" min="1" />
+                            <span asp-validation-for="Quantity" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Notes" class="form-label fw-bold text-gold"></label>
+                        <textarea asp-for="Notes" class="form-control" rows="3" placeholder="اكتبي هنا مبرر الحركة اليدوية (مثال: جرد دوري، إتلاف عينات...)"></textarea>
+                        <span asp-validation-for="Notes" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between pt-2">
+                        <button type="submit" class="btn btn-gold px-4 py-2">
+                            <i class="bi bi-save me-1"></i> ترحيل الحركة للـ API
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2" style="border-radius: 10px;">
+                            إلغاء والعودة
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

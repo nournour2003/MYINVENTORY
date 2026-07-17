@@ -1,0 +1,66 @@
+﻿@model MyAspProject.Models.Supplier
+
+@{
+    ViewData["Title"] = "إضافة مورد";
+}
+
+<div class="container mt-5" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="p-5 shadow-lg" style="background-color: #1a1a1a; border: 1px solid #332920; border-radius: 15px; color: #e0e0e0;">
+                <div class="text-center mb-4">
+                    <h3 style="color: #bfa17a !important;">إضافة مورد جديد</h3>
+                    <p class="text-muted small">أدخل بيانات المورد بدقة في النظام</p>
+                </div>
+
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Name" class="form-label" style="color: #bfa17a !important;"></label>
+                            <input asp-for="Name" class="form-control" style="background-color: #262626 !important; border: 1px solid #3d3d3d !important; color: #fff !important; border-radius: 8px !important;" placeholder="مثال: شركة الفرات" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="ContactName" class="form-label" style="color: #bfa17a !important;"></label>
+                            <input asp-for="ContactName" class="form-control" style="background-color: #262626 !important; border: 1px solid #3d3d3d !important; color: #fff !important; border-radius: 8px !important;" placeholder="اسم الشخص المسؤول" />
+                            <span asp-validation-for="ContactName" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Phone" class="form-label" style="color: #bfa17a !important;"></label>
+                            <input asp-for="Phone" class="form-control" style="background-color: #262626 !important; border: 1px solid #3d3d3d !important; color: #fff !important; border-radius: 8px !important;" placeholder="09xxxxxxxx" />
+                            <span asp-validation-for="Phone" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Email" class="form-label" style="color: #bfa17a !important;"></label>
+                            <input asp-for="Email" class="form-control" style="background-color: #262626 !important; border: 1px solid #3d3d3d !important; color: #fff !important; border-radius: 8px !important;" placeholder="example@mail.com" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Address" class="form-label" style="color: #bfa17a !important;"></label>
+                        <textarea asp-for="Address" class="form-control" rows="3" style="background-color: #262626 !important; border: 1px solid #3d3d3d !important; color: #fff !important; border-radius: 8px !important;" placeholder="العنوان بالتفصيل..."></textarea>
+                        <span asp-validation-for="Address" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between pt-2">
+                        <button type="submit" class="btn px-5 py-2" style="background-color: #a87c4f; color: #fff; border-radius: 8px; border: none;">حفظ المورد</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2" style="border-radius: 8px;">إلغاء والعودة</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

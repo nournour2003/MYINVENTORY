@@ -1,0 +1,111 @@
+@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "إنشاء حساب جديد";
+    Layout = null; // نلغيه لمنع انهيار الـ Layout الافتراضي المفقود
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --card-light-dark: #2d2926; 
+            --primary-gold: #b38453;
+            --primary-gold-hover: #966e43;
+            --text-muted: #8a8a8a;
+            --input-bg: #242424;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1c1917 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-container {
+            background-color: var(--card-light-dark);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo-area { color: var(--primary-gold); font-size: 3rem; margin-bottom: 15px; }
+        .form-title { font-weight: 700; font-size: 1.75rem; }
+        .form-subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 30px; }
+
+        .input-group-custom { position: relative; margin-bottom: 20px; }
+        .input-group-custom i { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); z-index: 10; }
+        .input-group-custom .form-control {
+            background-color: var(--input-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 12px 45px 12px 15px;
+            color: #fff;
+        }
+        .input-group-custom .form-control:focus {
+            background-color: #2b2b2b; border-color: var(--primary-gold); box-shadow: 0 0 0 3px rgba(179, 132, 83, 0.2); color: #fff;
+        }
+
+        .btn-gold {
+            background-color: var(--primary-gold); color: #000; font-weight: 600; border: none; border-radius: 12px; padding: 12px; width: 100%; transition: all 0.3s;
+        }
+        .btn-gold:hover { background-color: var(--primary-gold-hover); color: #fff; }
+        a { color: var(--primary-gold); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="auth-container text-center">
+        <div class="logo-area"><i class="fa-solid fa-user-plus"></i></div>
+        <h2 class="form-title">إنشاء حساب جديد</h2>
+        <p class="form-subtitle">أنشئ حسابك الجديد بسهولة</p>
+
+        <form id="registerForm" asp-route-returnUrl="/Home/Index" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3 fw-bold"></div>
+
+            <div class="input-group-custom">
+                <i class="fa-regular fa-envelope"></i>
+                <input asp-for="Input.Email" class="form-control" autocomplete="username" placeholder="البريد الإلكتروني" />
+                <span asp-validation-for="Input.Email" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <div class="input-group-custom">
+                <i class="fa-solid fa-lock"></i>
+                <input asp-for="Input.Password" class="form-control" autocomplete="new-password" placeholder="كلمة المرور" />
+                <span asp-validation-for="Input.Password" class="text-danger small d-block mt-1"></span>
+            </div>
+            <div class="input-group-custom">
+                <i class="fa-solid fa-shield-halved"></i>
+                <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" placeholder="تأكيد كلمة المرور" />
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <button id="registerSubmit" type="submit" class="btn btn-gold mb-3">إنشاء الحساب</button>
+        </form>
+
+        <div class="text-center mt-3">
+            <span class="text-white-50">لديك حساب بالفعل؟ </span>
+            <a asp-page="./Login" class="fw-bold">تسجيل الدخول</a>
+        </div>
+    </div>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+</body>
+</html>

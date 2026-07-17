@@ -1,0 +1,108 @@
+﻿@model MyAspProject.Models.Category
+@* ملاحظة: تأكد من مراجعة حقول الموديل لتطابق الخصائص لديك مثل Name *@
+
+@{
+    ViewData["Title"] = "إضافة صنف جديد";
+}
+
+<style>
+    .form-container-card {
+        background-color: #1A1715;
+        border: 1px solid rgba(197, 160, 115, 0.05);
+        border-radius: 16px;
+        padding: 35px;
+        max-width: 600px;
+        margin: 30px auto;
+    }
+
+    .form-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #C5A073;
+        margin-bottom: 25px;
+        border-bottom: 1px solid rgba(197, 160, 115, 0.1);
+        padding-bottom: 15px;
+    }
+
+    .custom-form-group {
+        margin-bottom: 20px;
+    }
+
+        .custom-form-group label {
+            color: #A6A19A;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+    .custom-input {
+        background-color: #151311 !important;
+        border: 1px solid rgba(197, 160, 115, 0.15) !important;
+        color: #ffffff !important;
+        border-radius: 10px !important;
+        padding: 12px 15px !important;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+        .custom-input:focus {
+            border-color: #C5A073 !important;
+            box-shadow: 0 0 8px rgba(197, 160, 115, 0.2) !important;
+        }
+
+    .btn-custom-secondary {
+        background: transparent;
+        color: #A6A19A;
+        border: 1px solid rgba(166, 161, 154, 0.3);
+        padding: 10px 22px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.3s;
+        text-decoration: none;
+    }
+
+        .btn-custom-secondary:hover {
+            background: rgba(166, 161, 154, 0.05);
+            color: #ffffff;
+        }
+
+    .btn-custom-gold {
+        background-color: #C5A073;
+        color: #151311;
+        font-weight: 600;
+        padding: 10px 22px;
+        border-radius: 10px;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+        .btn-custom-gold:hover {
+            background-color: #E5C298;
+        }
+</style>
+
+<div class="form-container-card shadow-lg">
+    <h2 class="form-title">
+        <i class="fa-solid fa-folder-plus me-2"></i> إضافة صنف جديد للمخزن
+    </h2>
+
+    <form asp-action="Create">
+        <div class="custom-form-group">
+            <label asp-for="Name">اسم الصنف</label>
+            <input asp-for="Name" class="form-control custom-input" placeholder="مثال: أجهزة كهربائية، قطع غيار..." required />
+            <span asp-validation-for="Name" class="text-danger small mt-1 d-block"></span>
+        </div>
+
+        <div class="d-flex justify-content-end gap-3 mt-4 pt-3 border-top border-dark">
+            <a asp-action="Index" class="btn-custom-secondary">إلغاء</a>
+            <button type="submit" class="btn-custom-gold">حفظ الصنف</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

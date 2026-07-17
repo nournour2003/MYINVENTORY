@@ -1,0 +1,153 @@
+﻿@model IEnumerable<MyAspProject.Models.Category> 
+@* ملاحظة: استبدل MyAspProject باسم مشروعك إذا كان مختلفاً *@
+
+@{
+    ViewData["Title"] = "إدارة الأصناف";
+}
+
+<style>
+    .page-header-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        margin-top: 10px;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #E2E2E2;
+        margin: 0;
+    }
+
+    .btn-custom-gold {
+        background-color: #C5A073;
+        color: #151311;
+        font-weight: 600;
+        padding: 10px 22px;
+        border-radius: 10px;
+        border: none;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+    .btn-custom-gold:hover {
+        background-color: #E5C298;
+        color: #151311;
+        transform: translateY(-2px);
+    }
+
+    .btn-action {
+        width: 35px;
+        height: 35px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        transition: all 0.2s;
+        border: 1px solid transparent;
+        text-decoration: none;
+    }
+
+    .btn-edit {
+        color: #C5A073;
+        background: rgba(197, 160, 115, 0.05);
+        border-color: rgba(197, 160, 115, 0.1);
+    }
+    .btn-edit:hover { background: #C5A073; color: #151311; }
+
+    .btn-delete {
+        color: #FF6B6B;
+        background: rgba(255, 107, 107, 0.05);
+        border-color: rgba(255, 107, 107, 0.1);
+    }
+    .btn-delete:hover { background: #FF6B6B; color: #fff; }
+
+    .table-container-card {
+        background-color: #1A1715;
+        border: 1px solid rgba(197, 160, 115, 0.05);
+        border-radius: 16px;
+        padding: 25px;
+    }
+
+    .custom-table {
+        color: #E2E2E2 !important;
+        vertical-align: middle;
+    }
+
+    .custom-table thead th {
+        background-color: #201D1A !important;
+        color: #A6A19A !important;
+        border-bottom: 1px solid rgba(197, 160, 115, 0.1) !important;
+        font-size: 0.85rem;
+        padding: 14px;
+    }
+
+    .custom-table tbody tr {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    .custom-table tbody tr:hover {
+        background-color: rgba(255, 255, 255, 0.01);
+    }
+
+    .custom-table td {
+        padding: 16px 14px;
+        font-size: 0.9rem;
+    }
+</style>
+
+<div class="page-header-box">
+    <div>
+        <h1 class="page-title"><i class="fa-solid fa-layer-group me-2" style="color: #C5A073;"></i> إدارة أصناف المستودع</h1>
+    </div>
+    <a asp-action="Create" class="btn-custom-gold">
+        <i class="fa-solid fa-plus"></i> إضافة صنف جديد
+    </a>
+</div>
+
+<div class="table-container-card shadow-sm">
+    <div class="table-responsive">
+        <table class="table custom-table mb-0">
+            <thead>
+                <tr>
+                    <th>معرف الصنف (#)</th>
+                    <th>اسم الصنف</th>
+                    <th class="text-center">الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>#@item.Id</td>
+                            <td class="fw-semibold text-dark">@item.Name</td>
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn-action btn-edit" title="تعديل">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn-action btn-delete" title="حذف">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3" class="text-center text-muted py-4">لا توجد أصناف مضافة حالياً.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
